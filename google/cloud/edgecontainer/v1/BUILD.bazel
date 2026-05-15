@@ -19,7 +19,7 @@ package(default_visibility = ["//visibility:public"])
 ##############################################################################
 # buildifier: disable=same-origin-load
 load("@com_google_googleapis_imports//:imports.bzl", "proto_library_with_info")
-load("@rules_proto//proto:defs.bzl", "proto_library")
+load("@com_google_protobuf//bazel:proto_library.bzl", "proto_library")
 
 proto_library(
     name = "edgecontainer_proto",
@@ -126,7 +126,6 @@ rust_proto_library(
     name = "edgecontainer_rust_proto",
     deps = [":edgecontainer_proto"],
 )
-
 
 ##############################################################################
 # buildifier: disable=same-origin-load
@@ -239,12 +238,12 @@ php_proto_library(
 php_gapic_library(
     name = "edgecontainer_php_gapic",
     srcs = [":edgecontainer_proto_with_info"],
+    gapic_yaml = "edgecontainer_gapic.yaml",
     grpc_service_config = "edgecontainer_grpc_service_config.json",
     migration_mode = "PRE_MIGRATION_SURFACE_ONLY",
     rest_numeric_enums = True,
     service_yaml = "edgecontainer_v1.yaml",
     transport = "grpc+rest",
-    gapic_yaml = "edgecontainer_gapic.yaml",
     deps = [
         ":edgecontainer_php_proto",
     ],
@@ -317,8 +316,8 @@ ruby_cloud_gapic_library(
     name = "edgecontainer_ruby_gapic",
     srcs = [":edgecontainer_proto_with_info"],
     extra_protoc_parameters = [
-      "ruby-cloud-gem-name=google-cloud-edge_container-v1",
-      "ruby-cloud-product-url=https://cloud.google.com/distributed-cloud/edge/latest/docs/overview",
+        "ruby-cloud-gem-name=google-cloud-edge_container-v1",
+        "ruby-cloud-product-url=https://cloud.google.com/distributed-cloud/edge/latest/docs/overview",
     ],
     grpc_service_config = "edgecontainer_grpc_service_config.json",
     rest_numeric_enums = True,

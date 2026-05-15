@@ -37,11 +37,12 @@ switched_rules_by_language(
     php = True,
     python = True,
     ruby = True,
+    rust = True,
 )
 
-_bazel_skylib_version = "1.7.1"
+_bazel_skylib_version = "1.9.0"
 
-_bazel_skylib_sha256 = "bc283cdfcd526a52c3201279cda4bc298652efa898b10b4db0837dc51652756f"
+_bazel_skylib_sha256 = "3b5b49006181f5f8ff626ef8ddceaa95e9bb8ad294f7b5d7b11ea9f7ddaf8c59"
 
 http_archive(
     name = "bazel_skylib",
@@ -49,15 +50,31 @@ http_archive(
     urls = ["https://github.com/bazelbuild/bazel-skylib/releases/download/{0}/bazel-skylib-{0}.tar.gz".format(_bazel_skylib_version)],
 )
 
-_bazel_features_version = "1.25.0"
+_bazel_features_version = "1.33.0"
 
-_bazel_features_sha256 = "66f363065d6693a6f958893114d246698188e63456c64350f58000490b8f2d59"
+_bazel_features_sha256 = "c41853e3b636c533b86bf5ab4658064e6cc9db0a3bce52cbff0629e094344ca9"
 
 http_archive(
     name = "bazel_features",
     sha256 = _bazel_features_sha256,
     strip_prefix = "bazel_features-%s" % _bazel_features_version,
     url = "https://github.com/bazel-contrib/bazel_features/releases/download/v{0}/bazel_features-v{0}.tar.gz".format(_bazel_features_version),
+)
+
+load("@bazel_features//:deps.bzl", "bazel_features_deps")
+
+bazel_features_deps()
+
+_platforms_version = "1.1.0"
+
+_platforms_sha256 = "dbad4a23abcca6171e47b79edc53bd6a41067a3b75f9e8b104656b459ff25046"
+
+http_archive(
+    name = "platforms",
+    sha256 = _platforms_sha256,
+    urls = [
+        "https://github.com/bazelbuild/platforms/releases/download/{0}/platforms-{0}.tar.gz".format(_platforms_version),
+    ],
 )
 
 # Protobuf depends on very old version of rules_jvm_external.
@@ -178,9 +195,9 @@ http_archive(
 
 # Explicitly declaring Protobuf version, while Protobuf dependency is already
 # instantiated in grpc_deps().
-_protobuf_version = "31.0"
+_protobuf_version = "35.0-rc2"
 
-_protobuf_sha256 = "2b695cb1eaef8e173f884235ee6d55f57186e95d89ebb31361ee55cb5fd1b996"
+_protobuf_sha256 = "8ce339342c0bebf821e418a4c47545fe88653ddf1abad4e129a7013f69df6273"
 
 http_archive(
     name = "com_google_protobuf",
@@ -231,16 +248,33 @@ load("@build_bazel_apple_support//lib:repositories.bzl", "apple_support_dependen
 apple_support_dependencies()
 
 # End of C++ section
+
+##############################################################################
+# Rust
+##############################################################################
+
+_rules_rust_version = "0.69.0"
+
+_rules_rust_sha256 = "bbc764c252d061281b2359277a4d46480e2dcfaf72afc1ce6e00ada58ccbfd4c"
+
 http_archive(
-    name = "rules_proto",
-    sha256 = "6fb6767d1bef535310547e03247f7518b03487740c11b6c6adb7952033fe1295",
-    strip_prefix = "rules_proto-6.0.2",
-    url = "https://github.com/bazelbuild/rules_proto/releases/download/6.0.2/rules_proto-6.0.2.tar.gz",
+    name = "rules_rust",
+    sha256 = _rules_rust_sha256,
+    urls = ["https://github.com/bazelbuild/rules_rust/releases/download/{0}/rules_rust-{0}.tar.gz".format(_rules_rust_version)],
 )
 
-load("@rules_proto//proto:repositories.bzl", "rules_proto_dependencies")
+load("@rules_rust//rust:repositories.bzl", "rules_rust_dependencies", "rust_register_toolchains")
 
-rules_proto_dependencies()
+rules_rust_dependencies()
+
+rust_register_toolchains(
+    edition = "2021",
+    versions = ["1.85.0"],
+)
+
+##############################################################################
+# Java
+##############################################################################
 
 http_archive(
     name = "rules_java",

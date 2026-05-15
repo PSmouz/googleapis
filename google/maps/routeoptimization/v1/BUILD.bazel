@@ -10,12 +10,14 @@
 # buildifier: disable=load-on-top
 # This is an API workspace, having public visibility by default makes perfect sense.
 package(default_visibility = ["//visibility:public"])
+
 ##############################################################################
 # Common
 ##############################################################################
 # buildifier: disable=same-origin-load
 load("@com_google_googleapis_imports//:imports.bzl", "proto_library_with_info")
-load("@rules_proto//proto:defs.bzl", "proto_library")
+load("@com_google_protobuf//bazel:proto_library.bzl", "proto_library")
+
 proto_library(
     name = "routeoptimization_proto",
     srcs = [
@@ -31,6 +33,7 @@ proto_library(
         "@com_google_protobuf//:timestamp_proto",
     ],
 )
+
 proto_library_with_info(
     name = "routeoptimization_proto_with_info",
     deps = [
@@ -38,6 +41,7 @@ proto_library_with_info(
         "//google/cloud:common_resources_proto",
     ],
 )
+
 ##############################################################################
 # Java
 ##############################################################################
@@ -50,15 +54,18 @@ load(
     "java_grpc_library",
     "java_proto_library",
 )
+
 java_proto_library(
     name = "routeoptimization_java_proto",
     deps = [":routeoptimization_proto"],
 )
+
 java_grpc_library(
     name = "routeoptimization_java_grpc",
     srcs = [":routeoptimization_proto"],
     deps = [":routeoptimization_java_proto"],
 )
+
 java_gapic_library(
     name = "routeoptimization_java_gapic",
     srcs = [":routeoptimization_proto_with_info"],
@@ -75,6 +82,7 @@ java_gapic_library(
         "//google/api:api_java_proto",
     ],
 )
+
 java_gapic_test(
     name = "routeoptimization_java_gapic_test_suite",
     test_classes = [
@@ -83,9 +91,11 @@ java_gapic_test(
     ],
     runtime_deps = [":routeoptimization_java_gapic_test"],
 )
+
 # Open Source Packages
 java_gapic_assembly_gradle_pkg(
     name = "google-cloud-maps-routeoptimization-v1-java",
+    include_samples = True,
     transport = "grpc+rest",
     deps = [
         ":routeoptimization_java_gapic",
@@ -93,8 +103,8 @@ java_gapic_assembly_gradle_pkg(
         ":routeoptimization_java_proto",
         ":routeoptimization_proto",
     ],
-    include_samples = True,
 )
+
 ##############################################################################
 # Go
 ##############################################################################
@@ -107,7 +117,6 @@ rust_proto_library(
     deps = [":routeoptimization_proto"],
 )
 
-
 ##############################################################################
 # buildifier: disable=same-origin-load
 load(
@@ -116,6 +125,7 @@ load(
     "go_gapic_library",
     "go_grpc_library",
 )
+
 go_grpc_library(
     name = "routeoptimization_go_proto",
     importpath = "cloud.google.com/go/maps/routeoptimization/apiv1/routeoptimizationpb",
@@ -126,6 +136,7 @@ go_grpc_library(
         "//google/type:latlng_go_proto",
     ],
 )
+
 go_gapic_library(
     name = "routeoptimization_go_gapic",
     srcs = [":routeoptimization_proto_with_info"],
@@ -144,17 +155,19 @@ go_gapic_library(
         "@io_bazel_rules_go//proto/wkt:duration_go_proto",
     ],
 )
+
 # Open Source Packages
 go_gapic_assembly_pkg(
     name = "gapi-cloud-maps-routeoptimization-v1-go",
     deps = [
         ":routeoptimization_go_gapic",
-        ":routeoptimization_go_gapic_srcjar-test.srcjar",
         ":routeoptimization_go_gapic_srcjar-metadata.srcjar",
         ":routeoptimization_go_gapic_srcjar-snippets.srcjar",
+        ":routeoptimization_go_gapic_srcjar-test.srcjar",
         ":routeoptimization_go_proto",
     ],
 )
+
 ##############################################################################
 # Python
 ##############################################################################
@@ -165,6 +178,7 @@ load(
     "py_gapic_library",
     "py_test",
 )
+
 py_gapic_library(
     name = "routeoptimization_py_gapic",
     srcs = [":routeoptimization_proto"],
@@ -175,6 +189,7 @@ py_gapic_library(
     deps = [
     ],
 )
+
 py_test(
     name = "routeoptimization_py_gapic_test",
     srcs = [
@@ -184,6 +199,7 @@ py_test(
     legacy_create_init = False,
     deps = [":routeoptimization_py_gapic"],
 )
+
 # Open Source Packages
 py_gapic_assembly_pkg(
     name = "maps-routeoptimization-v1-py",
@@ -191,6 +207,7 @@ py_gapic_assembly_pkg(
         ":routeoptimization_py_gapic",
     ],
 )
+
 ##############################################################################
 # PHP
 ##############################################################################
@@ -201,22 +218,25 @@ load(
     "php_gapic_library",
     "php_proto_library",
 )
+
 php_proto_library(
     name = "routeoptimization_php_proto",
     deps = [":routeoptimization_proto"],
 )
+
 php_gapic_library(
     name = "routeoptimization_php_gapic",
     srcs = [":routeoptimization_proto_with_info"],
     grpc_service_config = "routeoptimization_v1_grpc_service_config.json",
-    rest_numeric_enums = True,
     migration_mode = "NEW_SURFACE_ONLY",
+    rest_numeric_enums = True,
     service_yaml = "routeoptimization_v1.yaml",
     transport = "grpc+rest",
     deps = [
         ":routeoptimization_php_proto",
     ],
 )
+
 # Open Source Packages
 php_gapic_assembly_pkg(
     name = "google-cloud-maps-routeoptimization-v1-php",
@@ -225,6 +245,7 @@ php_gapic_assembly_pkg(
         ":routeoptimization_php_proto",
     ],
 )
+
 ##############################################################################
 # Node.js
 ##############################################################################
@@ -234,6 +255,7 @@ load(
     "nodejs_gapic_assembly_pkg",
     "nodejs_gapic_library",
 )
+
 nodejs_gapic_library(
     name = "routeoptimization_nodejs_gapic",
     package_name = "@googlemaps/routeoptimization",
@@ -246,6 +268,7 @@ nodejs_gapic_library(
     transport = "grpc+rest",
     deps = [],
 )
+
 nodejs_gapic_assembly_pkg(
     name = "maps-routeoptimization-v1-nodejs",
     deps = [
@@ -253,26 +276,30 @@ nodejs_gapic_assembly_pkg(
         ":routeoptimization_proto",
     ],
 )
+
 ##############################################################################
 # Ruby
 ##############################################################################
 # buildifier: disable=same-origin-load
 load(
     "@com_google_googleapis_imports//:imports.bzl",
-    "ruby_gapic_assembly_pkg",
     "ruby_cloud_gapic_library",
+    "ruby_gapic_assembly_pkg",
     "ruby_grpc_library",
     "ruby_proto_library",
 )
+
 ruby_proto_library(
     name = "routeoptimization_ruby_proto",
     deps = [":routeoptimization_proto"],
 )
+
 ruby_grpc_library(
     name = "routeoptimization_ruby_grpc",
     srcs = [":routeoptimization_proto"],
     deps = [":routeoptimization_ruby_proto"],
 )
+
 ruby_cloud_gapic_library(
     name = "routeoptimization_ruby_gapic",
     srcs = [":routeoptimization_proto_with_info"],
@@ -288,6 +315,7 @@ ruby_cloud_gapic_library(
         ":routeoptimization_ruby_proto",
     ],
 )
+
 # Open Source Packages
 ruby_gapic_assembly_pkg(
     name = "google-cloud-maps-routeoptimization-v1-ruby",
@@ -297,6 +325,7 @@ ruby_gapic_assembly_pkg(
         ":routeoptimization_ruby_proto",
     ],
 )
+
 ##############################################################################
 # C#
 ##############################################################################
@@ -308,15 +337,18 @@ load(
     "csharp_grpc_library",
     "csharp_proto_library",
 )
+
 csharp_proto_library(
     name = "routeoptimization_csharp_proto",
     deps = [":routeoptimization_proto"],
 )
+
 csharp_grpc_library(
     name = "routeoptimization_csharp_grpc",
     srcs = [":routeoptimization_proto"],
     deps = [":routeoptimization_csharp_proto"],
 )
+
 csharp_gapic_library(
     name = "routeoptimization_csharp_gapic",
     srcs = [":routeoptimization_proto_with_info"],
@@ -330,6 +362,7 @@ csharp_gapic_library(
         ":routeoptimization_csharp_proto",
     ],
 )
+
 # Open Source Packages
 csharp_gapic_assembly_pkg(
     name = "google-cloud-maps-routeoptimization-v1-csharp",
@@ -339,6 +372,7 @@ csharp_gapic_assembly_pkg(
         ":routeoptimization_csharp_proto",
     ],
 )
+
 ##############################################################################
 # C++
 ##############################################################################
@@ -348,10 +382,12 @@ load(
     "cc_grpc_library",
     "cc_proto_library",
 )
+
 cc_proto_library(
     name = "routeoptimization_cc_proto",
     deps = [":routeoptimization_proto"],
 )
+
 cc_grpc_library(
     name = "routeoptimization_cc_grpc",
     srcs = [":routeoptimization_proto"],

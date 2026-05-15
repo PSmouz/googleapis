@@ -9,12 +9,10 @@
 #    * extra_protoc_file_parameters
 # The complete list of preserved parameters can be found in the source code.
 
-##############################################################################
-# Common
-##############################################################################
-load("@rules_proto//proto:defs.bzl", "proto_library")
 load(
     "@com_google_googleapis_imports//:imports.bzl",
+    "cc_grpc_library",
+    "cc_proto_library",
     "csharp_gapic_assembly_pkg",
     "csharp_gapic_library",
     "csharp_grpc_library",
@@ -40,7 +38,13 @@ load(
     "ruby_gapic_assembly_pkg",
     "ruby_grpc_library",
     "ruby_proto_library",
+    "rust_proto_library",
 )
+
+##############################################################################
+# Common
+##############################################################################
+load("@com_google_protobuf//bazel:proto_library.bzl", "proto_library")
 
 # This is an API workspace, having public visibility by default makes perfect sense.
 package(default_visibility = ["//visibility:public"])
@@ -166,16 +170,10 @@ go_gapic_assembly_pkg(
     ],
 )
 
-##############################################################################
-# Rust
-##############################################################################
-load("@com_google_googleapis_imports//:imports.bzl", "rust_proto_library")
-
 rust_proto_library(
     name = "gsuiteaddons_rust_proto",
     deps = [":gsuiteaddons_proto"],
 )
-
 
 ##############################################################################
 # Python
@@ -184,6 +182,16 @@ py_gapic_library(
     name = "gsuiteaddons_py_gapic",
     srcs = [":gsuiteaddons_proto"],
     grpc_service_config = "gsuiteaddons_grpc_service_config.json",
+    opt_args = [
+        "proto-plus-deps=\
+google.apps.script.type.calendar+\
+google.apps.script.type.docs+\
+google.apps.script.type.drive+\
+google.apps.script.type.gmail+\
+google.apps.script.type.sheets+\
+google.apps.script.type.slides+\
+google.apps.script.type",
+    ],
     rest_numeric_enums = True,
     service_yaml = "gsuiteaddons_v1.yaml",
     transport = "grpc+rest",
@@ -195,16 +203,6 @@ py_gapic_library(
         "//google/apps/script/type/gmail:gmail_py_gapic",
         "//google/apps/script/type/sheets:sheets_py_gapic",
         "//google/apps/script/type/slides:slides_py_gapic",
-    ],
-    opt_args = [
-        "proto-plus-deps=\
-google.apps.script.type.calendar+\
-google.apps.script.type.docs+\
-google.apps.script.type.drive+\
-google.apps.script.type.gmail+\
-google.apps.script.type.sheets+\
-google.apps.script.type.slides+\
-google.apps.script.type"
     ],
 )
 
@@ -360,15 +358,6 @@ csharp_gapic_assembly_pkg(
         ":gsuiteaddons_csharp_grpc",
         ":gsuiteaddons_csharp_proto",
     ],
-)
-
-##############################################################################
-# C++
-##############################################################################
-load(
-    "@com_google_googleapis_imports//:imports.bzl",
-    "cc_grpc_library",
-    "cc_proto_library",
 )
 
 cc_proto_library(

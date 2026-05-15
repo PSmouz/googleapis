@@ -14,7 +14,7 @@ load(
     "rust_proto_library",
     "upb_c_proto_library",
 )
-load("@rules_proto//proto:defs.bzl", "proto_library")
+load("@com_google_protobuf//bazel:proto_library.bzl", "proto_library")
 
 # This is an API workspace, having public visibility by default makes perfect sense.
 package(default_visibility = ["//visibility:public"])
@@ -121,7 +121,6 @@ rust_proto_library(
     name = "status_rust_proto",
     deps = [":status_proto"],
 )
-
 
 cc_proto_library(
     name = "code_cc_proto",

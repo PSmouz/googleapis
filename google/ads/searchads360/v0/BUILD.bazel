@@ -12,23 +12,23 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-package(default_visibility = ["//visibility:public"])
-
-exports_files(glob(["*.yaml"]) + ["searchads360_grpc_service_config.json"])
+load("@com_google_googleapis_imports//:imports.bzl", "csharp_gapic_assembly_pkg", "csharp_gapic_library", "java_gapic_assembly_gradle_pkg", "java_gapic_library", "java_gapic_test", "proto_library_with_info", "py_gapic_assembly_pkg", "py_gapic_library")
 
 ##############################################################################
 # Common
 ##############################################################################
-load("@rules_proto//proto:defs.bzl", "proto_library")
-load("@com_google_googleapis_imports//:imports.bzl", "proto_library_with_info")
+load("@com_google_protobuf//bazel:proto_library.bzl", "proto_library")
 
+package(default_visibility = ["//visibility:public"])
+
+exports_files(glob(["*.yaml"]) + ["searchads360_grpc_service_config.json"])
 
 proto_library(
     name = "searchads360_proto",
     srcs = [],
     deps = [
-        "//google/ads/searchads360/v0/enums:enums_proto",
         "//google/ads/searchads360/v0/common:common_proto",
+        "//google/ads/searchads360/v0/enums:enums_proto",
         "//google/ads/searchads360/v0/resources:resources_proto",
         "//google/ads/searchads360/v0/services:services_proto",
     ],
@@ -41,16 +41,6 @@ proto_library_with_info(
     ],
 )
 
-##############################################################################
-# Java
-##############################################################################
-load(
-    "@com_google_googleapis_imports//:imports.bzl",
-    "java_gapic_assembly_gradle_pkg",
-    "java_gapic_library",
-    "java_gapic_test",
-)
-
 java_gapic_library(
     name = "searchads360_java_gapic",
     srcs = [
@@ -58,11 +48,11 @@ java_gapic_library(
     ],
     grpc_service_config = ":searchads360_grpc_service_config.json",
     deps = [
-        "//google/ads/searchads360/v0/enums:enums_java_proto",
         "//google/ads/searchads360/v0/common:common_java_proto",
+        "//google/ads/searchads360/v0/enums:enums_java_proto",
         "//google/ads/searchads360/v0/resources:resources_java_proto",
-        "//google/ads/searchads360/v0/services:services_java_proto",
         "//google/ads/searchads360/v0/services:services_java_grpc",
+        "//google/ads/searchads360/v0/services:services_java_proto",
     ],
 )
 
@@ -79,21 +69,12 @@ java_gapic_assembly_gradle_pkg(
     deps = [
         ":searchads360_java_gapic",
         "//google/ads/searchads360/v0:searchads360_proto",
-        "//google/ads/searchads360/v0/enums:enums_java_proto",
         "//google/ads/searchads360/v0/common:common_java_proto",
+        "//google/ads/searchads360/v0/enums:enums_java_proto",
         "//google/ads/searchads360/v0/resources:resources_java_proto",
-        "//google/ads/searchads360/v0/services:services_java_proto",
         "//google/ads/searchads360/v0/services:services_java_grpc",
+        "//google/ads/searchads360/v0/services:services_java_proto",
     ],
-)
-
-##############################################################################
-# Python
-##############################################################################
-load(
-    "@com_google_googleapis_imports//:imports.bzl",
-    "py_gapic_assembly_pkg",
-    "py_gapic_library",
 )
 
 py_gapic_library(
@@ -101,10 +82,10 @@ py_gapic_library(
     srcs = [":searchads360_proto_with_info"],
     grpc_service_config = "searchads360_grpc_service_config.json",
     opt_args = [
-      "old-naming",
-      "lazy-import",
-      "python-gapic-name=searchads360",
-      "python-gapic-templates=ads-templates"
+        "old-naming",
+        "lazy-import",
+        "python-gapic-name=searchads360",
+        "python-gapic-templates=ads-templates",
     ],
 )
 
@@ -113,15 +94,6 @@ py_gapic_assembly_pkg(
     deps = [
         ":searchads360_py_gapic",
     ],
-)
-
-##############################################################################
-# C#
-##############################################################################
-load(
-    "@com_google_googleapis_imports//:imports.bzl",
-    "csharp_gapic_assembly_pkg",
-    "csharp_gapic_library",
 )
 
 csharp_gapic_library(

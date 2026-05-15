@@ -19,7 +19,7 @@ package(default_visibility = ["//visibility:public"])
 ##############################################################################
 # buildifier: disable=same-origin-load
 load("@com_google_googleapis_imports//:imports.bzl", "proto_library_with_info")
-load("@rules_proto//proto:defs.bzl", "proto_library")
+load("@com_google_protobuf//bazel:proto_library.bzl", "proto_library")
 
 proto_library(
     name = "admanager_proto",
@@ -206,8 +206,6 @@ java_proto_library(
     deps = [":admanager_proto"],
 )
 
-
-
 java_gapic_library(
     name = "admanager_java_gapic",
     srcs = [":admanager_proto_with_info"],
@@ -280,13 +278,13 @@ java_gapic_test(
 # Open Source Packages
 java_gapic_assembly_gradle_pkg(
     name = "google-ads-admanager-v1-java",
+    include_samples = True,
     transport = "rest",
     deps = [
         ":admanager_java_gapic",
         ":admanager_java_proto",
         ":admanager_proto",
     ],
-    include_samples = True,
 )
 
 ##############################################################################
@@ -300,7 +298,6 @@ rust_proto_library(
     name = "admanager_rust_proto",
     deps = [":admanager_proto"],
 )
-
 
 ##############################################################################
 # buildifier: disable=same-origin-load
@@ -351,9 +348,9 @@ go_gapic_assembly_pkg(
     name = "gapi-ads-admanager-v1-go",
     deps = [
         ":admanager_go_gapic",
-        ":admanager_go_gapic_srcjar-test.srcjar",
         ":admanager_go_gapic_srcjar-metadata.srcjar",
         ":admanager_go_gapic_srcjar-snippets.srcjar",
+        ":admanager_go_gapic_srcjar-test.srcjar",
         ":admanager_go_proto",
     ],
 )
@@ -418,8 +415,8 @@ php_gapic_library(
     name = "admanager_php_gapic",
     srcs = [":admanager_proto_with_info"],
     grpc_service_config = "admanager_grpc_service_config.json",
-    rest_numeric_enums = True,
     migration_mode = "NEW_SURFACE_ONLY",
+    rest_numeric_enums = True,
     service_yaml = "admanager_v1.yaml",
     transport = "rest",
     deps = [
@@ -473,8 +470,8 @@ nodejs_gapic_assembly_pkg(
 # buildifier: disable=same-origin-load
 load(
     "@com_google_googleapis_imports//:imports.bzl",
-    "ruby_gapic_assembly_pkg",
     "ruby_cloud_gapic_library",
+    "ruby_gapic_assembly_pkg",
     "ruby_grpc_library",
     "ruby_proto_library",
 )

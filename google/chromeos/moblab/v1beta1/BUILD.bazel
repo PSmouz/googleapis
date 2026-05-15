@@ -14,7 +14,102 @@
 ##############################################################################
 # buildifier: disable=same-origin-load
 load("@com_google_googleapis_imports//:imports.bzl", "proto_library_with_info")
-load("@rules_proto//proto:defs.bzl", "proto_library")
+
+##############################################################################
+# Java
+##############################################################################
+# buildifier: disable=same-origin-load
+load(
+    "@com_google_googleapis_imports//:imports.bzl",
+    "java_gapic_assembly_gradle_pkg",
+    "java_gapic_library",
+    "java_gapic_test",
+    "java_grpc_library",
+    "java_proto_library",
+)
+
+##############################################################################
+# Go
+##############################################################################
+# Rust
+##############################################################################
+load("@com_google_googleapis_imports//:imports.bzl", "rust_proto_library")
+
+##############################################################################
+# buildifier: disable=same-origin-load
+load(
+    "@com_google_googleapis_imports//:imports.bzl",
+    "go_gapic_assembly_pkg",
+    "go_gapic_library",
+    "go_grpc_library",
+)
+
+##############################################################################
+# Python
+##############################################################################
+# buildifier: disable=same-origin-load
+load(
+    "@com_google_googleapis_imports//:imports.bzl",
+    "py_gapic_assembly_pkg",
+    "py_gapic_library",
+    "py_test",
+)
+
+##############################################################################
+# PHP
+##############################################################################
+# buildifier: disable=same-origin-load
+load(
+    "@com_google_googleapis_imports//:imports.bzl",
+    "php_gapic_assembly_pkg",
+    "php_gapic_library",
+    "php_proto_library",
+)
+
+##############################################################################
+# Node.js
+##############################################################################
+# buildifier: disable=same-origin-load
+load(
+    "@com_google_googleapis_imports//:imports.bzl",
+    "nodejs_gapic_assembly_pkg",
+    "nodejs_gapic_library",
+)
+
+##############################################################################
+# Ruby
+##############################################################################
+# buildifier: disable=same-origin-load
+load(
+    "@com_google_googleapis_imports//:imports.bzl",
+    "ruby_cloud_gapic_library",
+    "ruby_gapic_assembly_pkg",
+    "ruby_grpc_library",
+    "ruby_proto_library",
+)
+
+##############################################################################
+# C#
+##############################################################################
+# buildifier: disable=same-origin-load
+load(
+    "@com_google_googleapis_imports//:imports.bzl",
+    "csharp_gapic_assembly_pkg",
+    "csharp_gapic_library",
+    "csharp_grpc_library",
+    "csharp_proto_library",
+)
+
+##############################################################################
+# C++
+##############################################################################
+# buildifier: disable=same-origin-load
+load(
+    "@com_google_googleapis_imports//:imports.bzl",
+    "cc_grpc_library",
+    "cc_proto_library",
+)
+load("@com_google_protobuf//bazel:proto_library.bzl", "proto_library")
 
 proto_library(
     name = "moblab_proto",
@@ -42,19 +137,6 @@ proto_library_with_info(
         ":moblab_proto",
         "//google/cloud:common_resources_proto",
     ],
-)
-
-##############################################################################
-# Java
-##############################################################################
-# buildifier: disable=same-origin-load
-load(
-    "@com_google_googleapis_imports//:imports.bzl",
-    "java_gapic_assembly_gradle_pkg",
-    "java_gapic_library",
-    "java_gapic_test",
-    "java_grpc_library",
-    "java_proto_library",
 )
 
 java_proto_library(
@@ -108,26 +190,9 @@ java_gapic_assembly_gradle_pkg(
     ],
 )
 
-##############################################################################
-# Go
-##############################################################################
-# Rust
-##############################################################################
-load("@com_google_googleapis_imports//:imports.bzl", "rust_proto_library")
-
 rust_proto_library(
     name = "moblab_rust_proto",
     deps = [":moblab_proto"],
-)
-
-
-##############################################################################
-# buildifier: disable=same-origin-load
-load(
-    "@com_google_googleapis_imports//:imports.bzl",
-    "go_gapic_assembly_pkg",
-    "go_gapic_library",
-    "go_grpc_library",
 )
 
 go_grpc_library(
@@ -171,17 +236,6 @@ go_gapic_assembly_pkg(
     ],
 )
 
-##############################################################################
-# Python
-##############################################################################
-# buildifier: disable=same-origin-load
-load(
-    "@com_google_googleapis_imports//:imports.bzl",
-    "py_gapic_assembly_pkg",
-    "py_gapic_library",
-    "py_test",
-)
-
 py_gapic_library(
     name = "moblab_py_gapic",
     srcs = [":moblab_proto"],
@@ -211,17 +265,6 @@ py_gapic_assembly_pkg(
     ],
 )
 
-##############################################################################
-# PHP
-##############################################################################
-# buildifier: disable=same-origin-load
-load(
-    "@com_google_googleapis_imports//:imports.bzl",
-    "php_gapic_assembly_pkg",
-    "php_gapic_library",
-    "php_proto_library",
-)
-
 php_proto_library(
     name = "moblab_php_proto",
     deps = [":moblab_proto"],
@@ -249,16 +292,6 @@ php_gapic_assembly_pkg(
     ],
 )
 
-##############################################################################
-# Node.js
-##############################################################################
-# buildifier: disable=same-origin-load
-load(
-    "@com_google_googleapis_imports//:imports.bzl",
-    "nodejs_gapic_assembly_pkg",
-    "nodejs_gapic_library",
-)
-
 nodejs_gapic_library(
     name = "moblab_nodejs_gapic",
     package_name = "@google-cloud/moblab",
@@ -278,18 +311,6 @@ nodejs_gapic_assembly_pkg(
         ":moblab_nodejs_gapic",
         ":moblab_proto",
     ],
-)
-
-##############################################################################
-# Ruby
-##############################################################################
-# buildifier: disable=same-origin-load
-load(
-    "@com_google_googleapis_imports//:imports.bzl",
-    "ruby_cloud_gapic_library",
-    "ruby_gapic_assembly_pkg",
-    "ruby_grpc_library",
-    "ruby_proto_library",
 )
 
 ruby_proto_library(
@@ -327,18 +348,6 @@ ruby_gapic_assembly_pkg(
     ],
 )
 
-##############################################################################
-# C#
-##############################################################################
-# buildifier: disable=same-origin-load
-load(
-    "@com_google_googleapis_imports//:imports.bzl",
-    "csharp_gapic_assembly_pkg",
-    "csharp_gapic_library",
-    "csharp_grpc_library",
-    "csharp_proto_library",
-)
-
 csharp_proto_library(
     name = "moblab_csharp_proto",
     deps = [":moblab_proto"],
@@ -372,16 +381,6 @@ csharp_gapic_assembly_pkg(
         ":moblab_csharp_grpc",
         ":moblab_csharp_proto",
     ],
-)
-
-##############################################################################
-# C++
-##############################################################################
-# buildifier: disable=same-origin-load
-load(
-    "@com_google_googleapis_imports//:imports.bzl",
-    "cc_grpc_library",
-    "cc_proto_library",
 )
 
 cc_proto_library(
