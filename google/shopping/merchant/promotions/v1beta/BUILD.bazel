@@ -19,7 +19,7 @@ package(default_visibility = ["//visibility:public"])
 ##############################################################################
 # buildifier: disable=same-origin-load
 load("@com_google_googleapis_imports//:imports.bzl", "proto_library_with_info")
-load("@rules_proto//proto:defs.bzl", "proto_library")
+load("@com_google_protobuf//bazel:proto_library.bzl", "proto_library")
 
 proto_library(
     name = "promotions_proto",
@@ -65,7 +65,6 @@ java_proto_library(
         ":promotions_proto",
         "//google/shopping/type:type_proto",  # Added manually
     ],
-
 )
 
 java_grpc_library(
@@ -103,6 +102,7 @@ java_gapic_test(
 # Open Source Packages
 java_gapic_assembly_gradle_pkg(
     name = "google-cloud-merchant-promotions-v1beta-java",
+    include_samples = True,
     transport = "grpc+rest",
     deps = [
         ":promotions_java_gapic",
@@ -110,7 +110,6 @@ java_gapic_assembly_gradle_pkg(
         ":promotions_java_proto",
         ":promotions_proto",
     ],
-    include_samples = True,
 )
 
 ##############################################################################
@@ -124,7 +123,6 @@ rust_proto_library(
     name = "promotions_rust_proto",
     deps = [":promotions_proto"],
 )
-
 
 ##############################################################################
 # buildifier: disable=same-origin-load
@@ -166,9 +164,9 @@ go_gapic_assembly_pkg(
     name = "gapi-cloud-merchant-promotions-v1beta-go",
     deps = [
         ":promotions_go_gapic",
-        ":promotions_go_gapic_srcjar-test.srcjar",
         ":promotions_go_gapic_srcjar-metadata.srcjar",
         ":promotions_go_gapic_srcjar-snippets.srcjar",
+        ":promotions_go_gapic_srcjar-test.srcjar",
         ":promotions_go_proto",
     ],
 )
@@ -247,8 +245,8 @@ php_gapic_library(
     name = "promotions_php_gapic",
     srcs = [":promotions_proto_with_info"],
     grpc_service_config = "promotions_grpc_service_config.json",
-    rest_numeric_enums = True,
     migration_mode = "NEW_SURFACE_ONLY",
+    rest_numeric_enums = True,
     service_yaml = "merchantapi_v1beta.yaml",
     transport = "grpc+rest",
     deps = [
@@ -303,8 +301,8 @@ nodejs_gapic_assembly_pkg(
 # buildifier: disable=same-origin-load
 load(
     "@com_google_googleapis_imports//:imports.bzl",
-    "ruby_gapic_assembly_pkg",
     "ruby_cloud_gapic_library",
+    "ruby_gapic_assembly_pkg",
     "ruby_grpc_library",
     "ruby_proto_library",
 )

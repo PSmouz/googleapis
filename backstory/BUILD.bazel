@@ -8,7 +8,7 @@ package(default_visibility = ["//visibility:public"])
 ##############################################################################
 # Common
 ##############################################################################
-load("@rules_proto//proto:defs.bzl", "proto_library")
+load("@com_google_protobuf//bazel:proto_library.bzl", "proto_library")
 
 proto_library(
     name = "backstory_proto",
@@ -64,7 +64,6 @@ rust_proto_library(
     name = "backstory_rust_proto",
     deps = [":backstory_proto"],
 )
-
 
 ##############################################################################
 # buildifier: disable=same-origin-load

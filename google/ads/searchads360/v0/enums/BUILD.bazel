@@ -12,27 +12,32 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-package(default_visibility = ["//visibility:public"])
+##############################################################################
+# Java
+##############################################################################
+load(
+    "@com_google_googleapis_imports//:imports.bzl",
+    "csharp_grpc_library",
+    "csharp_proto_library",
+    "java_grpc_library",
+    "java_proto_library",
+    "moved_proto_library",
+    "py_grpc_library",
+    "py_proto_library",
+)
 
 ##############################################################################
 # Common
 ##############################################################################
-load("@rules_proto//proto:defs.bzl", "proto_library")
+load("@com_google_protobuf//bazel:proto_library.bzl", "proto_library")
+
+package(default_visibility = ["//visibility:public"])
 
 proto_library(
     name = "enums_proto",
     srcs = glob(["*.proto"]),
     deps = [
     ],
-)
-
-##############################################################################
-# Java
-##############################################################################
-load(
-    "@com_google_googleapis_imports//:imports.bzl",
-    "java_grpc_library",
-    "java_proto_library",
 )
 
 java_proto_library(
@@ -44,16 +49,6 @@ java_grpc_library(
     name = "enums_java_grpc",
     srcs = [":enums_proto"],
     deps = [":enums_java_proto"],
-)
-
-##############################################################################
-# Python
-##############################################################################
-load(
-    "@com_google_googleapis_imports//:imports.bzl",
-    "moved_proto_library",
-    "py_grpc_library",
-    "py_proto_library",
 )
 
 moved_proto_library(
@@ -72,15 +67,6 @@ py_grpc_library(
     name = "enums_py_grpc",
     srcs = [":enums_moved_proto"],
     deps = [":enums_py_proto"],
-)
-
-##############################################################################
-# C#
-##############################################################################
-load(
-    "@com_google_googleapis_imports//:imports.bzl",
-    "csharp_grpc_library",
-    "csharp_proto_library",
 )
 
 csharp_proto_library(

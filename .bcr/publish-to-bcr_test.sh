@@ -62,8 +62,9 @@ eval "$functions_to_load"
 # --- Test setup and teardown ---
 function set_up() {
   TEST_DIR=$(mktemp -d)
-  export TEST_DIR
   pushd "${TEST_DIR}" > /dev/null
+  TEST_DIR=$(pwd -P)
+  export TEST_DIR
   popd > /dev/null
 }
 

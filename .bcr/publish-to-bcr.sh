@@ -19,10 +19,20 @@ set -e
 
 readonly DEFAULT_REPO="googleapis"
 readonly DEFAULT_ORG="googleapis"
-readonly DEFAULT_PROTOBUF_VERSION="21.7"
+readonly DEFAULT_PROTOBUF_VERSION="35.0-rc2"
 readonly DEFAULT_BCR_ORGANIZATION="bazelbuild"
 readonly SKIP_URL_CHECK_COMMENT='@bazel-io skip_check unstable_url'
 readonly SKIP_FLAG_CHECK_COMMENT='@bazel-io skip_check incompatible_flags'
+
+function sed_in_place() {
+  local expression="$1"
+  local file="$2"
+  if sed --version > /dev/null 2>&1; then
+    sed -i "${expression}" "${file}"
+  else
+    sed -i '' "${expression}" "${file}"
+  fi
+}
 
 # This function checks out the .bcr folder
 # to the specified commit SHA ($1) into the folder
@@ -67,11 +77,11 @@ function render_templates() {
   local version_string="$(get_version "${target_folder}" "${ref}")"
   for file in ${template_files}; do
     # here we render the values in each template file
-    sed -i "s|{VERSION}|${ref}|" "${file}"
-    sed -i "s|{GOOGLEAPIS_VERSION}|${version_string}|" "${file}"
-    sed -i "s|{PROTOBUF_VERSION}|${protobuf_version}|" "${file}"
-    sed -i "s|{OWNER}|${DEFAULT_ORG}|" "${file}"
-    sed -i "s|{REPO}|${DEFAULT_REPO}|" "${file}"
+    sed_in_place "s|{VERSION}|${ref}|" "${file}"
+    sed_in_place "s|{GOOGLEAPIS_VERSION}|${version_string}|" "${file}"
+    sed_in_place "s|{PROTOBUF_VERSION}|${protobuf_version}|" "${file}"
+    sed_in_place "s|{OWNER}|${DEFAULT_ORG}|" "${file}"
+    sed_in_place "s|{REPO}|${DEFAULT_REPO}|" "${file}"
     # we remove the .template string from the filename
     mv "${file}" $(sed 's|\.template||' <<< "${file}")
   done

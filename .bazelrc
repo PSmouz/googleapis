@@ -1,7 +1,7 @@
-common --noenable_bzlmod
+common --enable_bzlmod
 
 # --- C++ Toolchain & Compilation ---
-# Force C++17 for Protobuf 31 / gRPC 1.74 compatibility
+# Force C++17 for Protobuf 35 / gRPC compatibility.
 build --cxxopt='-std=c++17'
 build --host_cxxopt='-std=c++17'
 build --action_env=BAZEL_CXXOPTS="-std=c++17"
@@ -26,7 +26,3 @@ build --remote_download_toplevel
 # --- Linux Specific Config ---
 build:linux --sandbox_tmpfs_path=/tmp
 common:linux --experimental_convenience_symlinks=ignore
-
-# --- Performance & Analysis ---
-# Bazel 6.4+: 'common' applies to all commands that support the flag
-common --@aspect_rules_ts//ts:skipLibCheck=honor_tsconfig

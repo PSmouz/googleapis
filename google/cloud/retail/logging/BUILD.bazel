@@ -8,7 +8,7 @@ package(default_visibility = ["//visibility:public"])
 ##############################################################################
 # Common
 ##############################################################################
-load("@rules_proto//proto:defs.bzl", "proto_library")
+load("@com_google_protobuf//bazel:proto_library.bzl", "proto_library")
 
 proto_library(
     name = "logging_proto",
@@ -27,8 +27,8 @@ proto_library(
 # buildifier: disable=same-origin-load
 load(
     "@com_google_googleapis_imports//:imports.bzl",
-    "java_proto_library",
     "java_gapic_assembly_gradle_pkg",
+    "java_proto_library",
 )
 
 java_proto_library(
@@ -40,8 +40,8 @@ java_proto_library(
 java_gapic_assembly_gradle_pkg(
     name = "google-cloud-retail-logging-java",
     deps = [
-        ":logging_proto",
         ":logging_java_proto",
+        ":logging_proto",
     ],
 )
 
@@ -57,13 +57,12 @@ rust_proto_library(
     deps = [":logging_proto"],
 )
 
-
 ##############################################################################
 # buildifier: disable=same-origin-load
 load(
     "@com_google_googleapis_imports//:imports.bzl",
-    "go_proto_library",
     "go_gapic_assembly_pkg",
+    "go_proto_library",
 )
 
 go_proto_library(
@@ -90,10 +89,10 @@ go_gapic_assembly_pkg(
 load(
     "@com_google_googleapis_imports//:imports.bzl",
     "moved_proto_library",
+    "py_gapic_assembly_pkg",
+    "py_gapic_library",
     "py_grpc_library",
     "py_proto_library",
-    "py_gapic_library",
-    "py_gapic_assembly_pkg",
 )
 
 moved_proto_library(
@@ -180,8 +179,8 @@ ruby_grpc_library(
 # buildifier: disable=same-origin-load
 load(
     "@com_google_googleapis_imports//:imports.bzl",
-    "csharp_proto_library",
     "csharp_gapic_assembly_pkg",
+    "csharp_proto_library",
 )
 
 csharp_proto_library(

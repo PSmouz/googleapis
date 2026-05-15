@@ -64,6 +64,7 @@ def switched_rules_by_language(
         nodejs = False,
         python = False,
         ruby = False,
+        rust = False,
         csharp = False,
         go_test = False,
         upb = False,
@@ -106,6 +107,7 @@ def switched_rules_by_language(
         php (bool): Enable PHP specific rules. False by default.
         nodejs (bool): Enable Node.js specific rules. False by default.
         ruby (bool): Enable Ruby specific rules. False by default.
+        rust (bool): Enable Rust-specific rules. False by default.
         python (bool): Enable Python-specific rules. False by default.
         csharp (bool): Enable C# specific rules. False by default.
         go_test (bool): A special temporary flag to disable only go_test targets. This is needed to
@@ -228,6 +230,14 @@ def switched_rules_by_language(
         upb,
         "@com_google_protobuf//bazel:upb_c_proto_library.bzl",
         "upb_c_proto_library",
+    )
+
+    #
+    # Rust
+    #
+    rules["rust_proto_library"] = _switch(
+        rust,
+        "@com_google_protobuf//rust:defs.bzl",
     )
 
     #

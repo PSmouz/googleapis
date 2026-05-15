@@ -12,25 +12,24 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-package(default_visibility = ["//visibility:public"])
+load("@com_google_googleapis_imports//:imports.bzl", "csharp_grpc_library", "csharp_proto_library", "java_grpc_library", "java_proto_library", "proto_library_with_info", "py_grpc_library", "py_proto_library", "ruby_grpc_library", "ruby_proto_library")
 
 ##############################################################################
 # Common
 ##############################################################################
-load("@rules_proto//proto:defs.bzl", "proto_library")
-load("@com_google_googleapis_imports//:imports.bzl", "proto_library_with_info")
+load("@com_google_protobuf//bazel:proto_library.bzl", "proto_library")
+
+package(default_visibility = ["//visibility:public"])
 
 proto_library(
     name = "services_proto",
     srcs = glob(["*.proto"]),
     deps = [
+        "//google/ads/googleads/v23/actions:actions_proto",
         "//google/ads/googleads/v23/common:common_proto",
         "//google/ads/googleads/v23/enums:enums_proto",
         "//google/ads/googleads/v23/errors:errors_proto",
         "//google/ads/googleads/v23/resources:resources_proto",
-
-        "//google/ads/googleads/v23/actions:actions_proto",
-
         "//google/api:annotations_proto",
         "//google/api:client_proto",
         "//google/api:field_behavior_proto",
@@ -52,15 +51,6 @@ proto_library_with_info(
     ],
 )
 
-##############################################################################
-# Java
-##############################################################################
-load(
-    "@com_google_googleapis_imports//:imports.bzl",
-    "java_grpc_library",
-    "java_proto_library",
-)
-
 java_proto_library(
     name = "services_java_proto",
     deps = [":services_proto"],
@@ -79,15 +69,6 @@ java_grpc_library(
 # PHP targets are in the parent directory's BUILD.bazel file to facilitate
 # aggregating metadata using a single underlying call to protoc.
 
-##############################################################################
-# C#
-##############################################################################
-load(
-    "@com_google_googleapis_imports//:imports.bzl",
-    "csharp_grpc_library",
-    "csharp_proto_library",
-)
-
 csharp_proto_library(
     name = "services_csharp_proto",
     deps = [":services_proto"],
@@ -99,15 +80,6 @@ csharp_grpc_library(
     deps = [":services_csharp_proto"],
 )
 
-##############################################################################
-# Ruby
-##############################################################################
-load(
-    "@com_google_googleapis_imports//:imports.bzl",
-    "ruby_grpc_library",
-    "ruby_proto_library",
-)
-
 ruby_proto_library(
     name = "services_ruby_proto",
     deps = [":services_proto"],
@@ -117,15 +89,6 @@ ruby_grpc_library(
     name = "services_ruby_grpc",
     srcs = [":services_proto"],
     deps = [":services_ruby_proto"],
-)
-
-##############################################################################
-# Python
-##############################################################################
-load(
-    "@com_google_googleapis_imports//:imports.bzl",
-    "py_grpc_library",
-    "py_proto_library",
 )
 
 py_proto_library(

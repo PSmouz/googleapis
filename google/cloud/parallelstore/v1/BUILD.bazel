@@ -19,7 +19,7 @@ package(default_visibility = ["//visibility:public"])
 ##############################################################################
 # buildifier: disable=same-origin-load
 load("@com_google_googleapis_imports//:imports.bzl", "proto_library_with_info")
-load("@rules_proto//proto:defs.bzl", "proto_library")
+load("@com_google_protobuf//bazel:proto_library.bzl", "proto_library")
 
 proto_library(
     name = "parallelstore_proto",
@@ -125,7 +125,6 @@ rust_proto_library(
     name = "parallelstore_rust_proto",
     deps = [":parallelstore_proto"],
 )
-
 
 ##############################################################################
 # buildifier: disable=same-origin-load

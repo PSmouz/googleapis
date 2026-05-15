@@ -1,0 +1,22 @@
+module(
+    name = "googleapis",
+    repo_name = "com_google_googleapis",
+    bazel_compatibility = [">=8.0.0"],
+)
+
+bazel_dep(
+    name = "protobuf",
+    version = "35.0-rc2",
+    repo_name = "com_google_protobuf",
+)
+bazel_dep(name = "googleapis-rules-registry", version = "1.2.0")
+
+rules_registry = use_extension(
+    "@googleapis-rules-registry//private/extensions:rules_registry.bzl",
+    "rules_registry",
+)
+use_repo(
+    rules_registry,
+    "com_google_googleapis_imports",
+    "io_bazel_rules_go",
+)

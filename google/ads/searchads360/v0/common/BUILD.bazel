@@ -12,31 +12,36 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-package(default_visibility = ["//visibility:public"])
+##############################################################################
+# Java
+##############################################################################
+load(
+    "@com_google_googleapis_imports//:imports.bzl",
+    "csharp_grpc_library",
+    "csharp_proto_library",
+    "java_grpc_library",
+    "java_proto_library",
+    "moved_proto_library",
+    "py_grpc_library",
+    "py_proto_library",
+)
 
 ##############################################################################
 # Common
 ##############################################################################
-load("@rules_proto//proto:defs.bzl", "proto_library")
+load("@com_google_protobuf//bazel:proto_library.bzl", "proto_library")
+
+package(default_visibility = ["//visibility:public"])
 
 proto_library(
     name = "common_proto",
     srcs = glob(["*.proto"]),
     deps = [
         "//google/ads/searchads360/v0/enums:enums_proto",
-        "//google/api:resource_proto",
         "//google/api:field_behavior_proto",
+        "//google/api:resource_proto",
         "@com_google_protobuf//:wrappers_proto",
     ],
-)
-
-##############################################################################
-# Java
-##############################################################################
-load(
-    "@com_google_googleapis_imports//:imports.bzl",
-    "java_grpc_library",
-    "java_proto_library",
 )
 
 java_proto_library(
@@ -50,23 +55,13 @@ java_grpc_library(
     deps = [":common_java_proto"],
 )
 
-##############################################################################
-# Python
-##############################################################################
-load(
-    "@com_google_googleapis_imports//:imports.bzl",
-    "moved_proto_library",
-    "py_grpc_library",
-    "py_proto_library",
-)
-
 moved_proto_library(
     name = "common_moved_proto",
     srcs = [":common_proto"],
     deps = [
         "//google/ads/searchads360/v0/enums:enums_proto",
-        "//google/api:resource_proto",
         "//google/api:field_behavior_proto",
+        "//google/api:resource_proto",
         "@com_google_protobuf//:wrappers_proto",
     ],
 )
@@ -80,15 +75,6 @@ py_grpc_library(
     name = "common_py_grpc",
     srcs = [":common_moved_proto"],
     deps = [":common_py_proto"],
-)
-
-##############################################################################
-# C#
-##############################################################################
-load(
-    "@com_google_googleapis_imports//:imports.bzl",
-    "csharp_grpc_library",
-    "csharp_proto_library",
 )
 
 csharp_proto_library(

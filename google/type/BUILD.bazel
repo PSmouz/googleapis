@@ -1,4 +1,20 @@
-load("@rules_proto//proto:defs.bzl", "proto_library")
+##############################################################################
+# Java
+##############################################################################
+load(
+    "@com_google_googleapis_imports//:imports.bzl",
+    "cc_proto_library",
+    "csharp_proto_library",
+    "go_proto_library",
+    "java_gapic_assembly_gradle_pkg",
+    "java_proto_library",
+    "php_gapic_assembly_pkg",
+    "php_proto_library",
+    "py_gapic_assembly_pkg",
+    "py_proto_library",
+    "rust_proto_library",
+)
+load("@com_google_protobuf//bazel:proto_library.bzl", "proto_library")
 
 # This is an API workspace, having public visibility by default makes perfect sense.
 package(default_visibility = ["//visibility:public"])
@@ -100,15 +116,6 @@ proto_library(
     srcs = ["timeofday.proto"],
 )
 
-##############################################################################
-# Java
-##############################################################################
-load(
-    "@com_google_googleapis_imports//:imports.bzl",
-    "java_gapic_assembly_gradle_pkg",
-    "java_proto_library",
-)
-
 java_proto_library(
     name = "type_java_proto",
     deps = [
@@ -159,11 +166,6 @@ java_gapic_assembly_gradle_pkg(
         ":type_java_proto",
     ],
 )
-
-##############################################################################
-# Go
-##############################################################################
-load("@com_google_googleapis_imports//:imports.bzl", "go_proto_library")
 
 go_proto_library(
     name = "calendar_period_go_proto",
@@ -267,11 +269,6 @@ go_proto_library(
     protos = [":timeofday_proto"],
 )
 
-##############################################################################
-# Rust
-##############################################################################
-load("@com_google_googleapis_imports//:imports.bzl", "rust_proto_library")
-
 rust_proto_library(
     name = "calendar_period_rust_proto",
     deps = [":calendar_period_proto"],
@@ -357,15 +354,6 @@ rust_proto_library(
     deps = [":timeofday_proto"],
 )
 
-
-##############################################################################
-# C++
-##############################################################################
-load(
-    "@com_google_googleapis_imports//:imports.bzl",
-    "cc_proto_library",
-)
-
 cc_proto_library(
     name = "calendar_period_cc_proto",
     deps = [":calendar_period_proto"],
@@ -444,15 +432,6 @@ cc_proto_library(
 cc_proto_library(
     name = "timeofday_cc_proto",
     deps = [":timeofday_proto"],
-)
-
-##############################################################################
-# Python
-##############################################################################
-load(
-    "@com_google_googleapis_imports//:imports.bzl",
-    "py_gapic_assembly_pkg",
-    "py_proto_library",
 )
 
 py_proto_library(
@@ -581,15 +560,6 @@ py_gapic_assembly_pkg(
     ],
 )
 
-##############################################################################
-# PHP
-##############################################################################
-load(
-    "@com_google_googleapis_imports//:imports.bzl",
-    "php_gapic_assembly_pkg",
-    "php_proto_library",
-)
-
 php_proto_library(
     name = "type_php_proto",
     deps = [
@@ -624,11 +594,6 @@ php_gapic_assembly_pkg(
 ##############################################################################
 # C#
 ##############################################################################
-
-load(
-    "@com_google_googleapis_imports//:imports.bzl",
-    "csharp_proto_library",
-)
 
 csharp_proto_library(
     name = "calendar_period_csharp_proto",

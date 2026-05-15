@@ -13,7 +13,7 @@ The script accepts the following arguments:
 *   `-r`, `--ref`: **(Required)** The git ref (commit SHA, tag, or branch) of `googleapis` to be published.
 *   `-t`, `--templates_ref`: The git ref to use for the templates. Defaults to the value of `--ref`.
 *   `-o`, `--org`: The GitHub organization. Defaults to `googleapis`.
-*   `-p`, `--protobuf_version`: The version of protobuf to use. Defaults to `21.7`.
+*   `-p`, `--protobuf_version`: The version of protobuf to use. Defaults to `35.0-rc2`.
 *   `-b`, `--bcr_organization`: The GitHub organization for the Bazel Central Registry. Defaults to `bazelbuild`.
 *   `-f`, `--bcr_folder`: The local path to a fork of the `bazel-central-registry` repository. If not provided, the script will clone it from `https://github.com/{bcr_organization}/bazel-central-registry`.
 

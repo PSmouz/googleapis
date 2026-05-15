@@ -50,7 +50,7 @@ load(
     "ruby_grpc_library",
     "ruby_proto_library",
 )
-load("@rules_proto//proto:defs.bzl", "proto_library")
+load("@com_google_protobuf//bazel:proto_library.bzl", "proto_library")
 
 proto_library(
     name = "places_proto",
@@ -179,7 +179,6 @@ rust_proto_library(
     name = "places_rust_proto",
     deps = [":places_proto"],
 )
-
 
 ##############################################################################
 # buildifier: disable=same-origin-load

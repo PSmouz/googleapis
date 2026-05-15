@@ -1,11 +1,12 @@
-# This is an API workspace, having public visibility by default makes perfect sense.
-package(default_visibility = ["//visibility:public"])
+load("@com_google_googleapis_imports//:imports.bzl", "cc_grpc_library", "cc_proto_library", "java_gapic_assembly_gradle_pkg", "java_proto_library", "proto_library_with_info", "py_gapic_assembly_pkg", "py_gapic_library", "rust_proto_library")
 
 ##############################################################################
 # Common
 ##############################################################################
-load("@rules_proto//proto:defs.bzl", "proto_library")
-load("@com_google_googleapis_imports//:imports.bzl", "proto_library_with_info")
+load("@com_google_protobuf//bazel:proto_library.bzl", "proto_library")
+
+# This is an API workspace, having public visibility by default makes perfect sense.
+package(default_visibility = ["//visibility:public"])
 
 proto_library(
     name = "firestore_bundle_proto",
@@ -26,15 +27,6 @@ proto_library_with_info(
     ],
 )
 
-##############################################################################
-# Java
-##############################################################################
-load(
-    "@com_google_googleapis_imports//:imports.bzl",
-    "java_gapic_assembly_gradle_pkg",
-    "java_proto_library",
-)
-
 java_proto_library(
     name = "firestore_bundle_java_proto",
     deps = [":firestore_bundle_proto"],
@@ -50,30 +42,13 @@ java_gapic_assembly_gradle_pkg(
     ],
 )
 
-##############################################################################
-# Go
-##############################################################################
-# Rust
-##############################################################################
-load("@com_google_googleapis_imports//:imports.bzl", "rust_proto_library")
-
 rust_proto_library(
     name = "firestore_bundle_rust_proto",
     deps = [":firestore_bundle_proto"],
 )
 
-
 ##############################################################################
 # Put your Go rules here
-
-##############################################################################
-# Python
-##############################################################################
-load(
-    "@com_google_googleapis_imports//:imports.bzl",
-    "py_gapic_assembly_pkg",
-    "py_gapic_library",
-)
 
 py_gapic_library(
     name = "firestore_bundle_py_gapic",
@@ -112,15 +87,6 @@ py_gapic_assembly_pkg(
 # C#
 ##############################################################################
 # Put your C# rules here
-
-##############################################################################
-# C++
-##############################################################################
-load(
-    "@com_google_googleapis_imports//:imports.bzl",
-    "cc_grpc_library",
-    "cc_proto_library",
-)
 
 cc_proto_library(
     name = "firestore_bundle_cc_proto",

@@ -8,7 +8,7 @@ package(default_visibility = ["//visibility:public"])
 ##############################################################################
 # Common
 ##############################################################################
-load("@rules_proto//proto:defs.bzl", "proto_library")
+load("@com_google_protobuf//bazel:proto_library.bzl", "proto_library")
 
 proto_library(
     name = "configmanagement_proto",
@@ -27,8 +27,8 @@ proto_library(
 # buildifier: disable=same-origin-load
 load(
     "@com_google_googleapis_imports//:imports.bzl",
-    "java_proto_library",
     "java_gapic_assembly_gradle_pkg",
+    "java_proto_library",
 )
 
 java_proto_library(
@@ -40,8 +40,8 @@ java_proto_library(
 java_gapic_assembly_gradle_pkg(
     name = "google-cloud-gkehub-configmanagement-v1beta-java",
     deps = [
-        ":configmanagement_proto",
         ":configmanagement_java_proto",
+        ":configmanagement_proto",
     ],
 )
 
@@ -56,7 +56,6 @@ rust_proto_library(
     name = "configmanagement_rust_proto",
     deps = [":configmanagement_proto"],
 )
-
 
 ##############################################################################
 # buildifier: disable=same-origin-load
@@ -89,10 +88,10 @@ go_gapic_assembly_pkg(
 load(
     "@com_google_googleapis_imports//:imports.bzl",
     "moved_proto_library",
+    "py_gapic_assembly_pkg",
+    "py_gapic_library",
     "py_grpc_library",
     "py_proto_library",
-    "py_gapic_library",
-    "py_gapic_assembly_pkg",
 )
 
 moved_proto_library(
@@ -179,8 +178,8 @@ ruby_grpc_library(
 # buildifier: disable=same-origin-load
 load(
     "@com_google_googleapis_imports//:imports.bzl",
-    "csharp_proto_library",
     "csharp_gapic_assembly_pkg",
+    "csharp_proto_library",
 )
 
 csharp_proto_library(

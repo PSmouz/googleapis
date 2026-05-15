@@ -1,4 +1,8 @@
-load("@rules_proto//proto:defs.bzl", "proto_library")
+##############################################################################
+# Rust
+##############################################################################
+load("@com_google_googleapis_imports//:imports.bzl", "cc_proto_library", "rust_proto_library")
+load("@com_google_protobuf//bazel:proto_library.bzl", "proto_library")
 
 # This is an API workspace, having public visibility by default makes perfect sense.
 package(default_visibility = ["//visibility:public"])
@@ -57,11 +61,6 @@ proto_library(
     ],
 )
 
-##############################################################################
-# Rust
-##############################################################################
-load("@com_google_googleapis_imports//:imports.bzl", "rust_proto_library")
-
 rust_proto_library(
     name = "decl_rust_proto",
     deps = [":decl_proto"],
@@ -85,15 +84,6 @@ rust_proto_library(
 rust_proto_library(
     name = "value_rust_proto",
     deps = [":value_proto"],
-)
-
-
-##############################################################################
-# C++
-##############################################################################
-load(
-    "@com_google_googleapis_imports//:imports.bzl",
-    "cc_proto_library",
 )
 
 cc_proto_library(
