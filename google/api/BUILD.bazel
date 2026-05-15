@@ -499,6 +499,215 @@ go_proto_library(
 )
 
 ##############################################################################
+# Rust
+##############################################################################
+load("@com_google_googleapis_imports//:imports.bzl", "rust_proto_library")
+
+rust_proto_library(
+    name = "annotations_rust_proto",
+    deps = [":annotations_proto"],
+)
+
+rust_proto_library(
+    name = "auth_rust_proto",
+    deps = [":auth_proto"],
+)
+
+rust_proto_library(
+    name = "backend_rust_proto",
+    deps = [":backend_proto"],
+)
+
+rust_proto_library(
+    name = "billing_rust_proto",
+    deps = [":billing_proto"],
+)
+
+rust_proto_library(
+    name = "client_rust_proto",
+    deps = [":client_proto"],
+)
+
+rust_proto_library(
+    name = "config_change_rust_proto",
+    deps = [":config_change_proto"],
+)
+
+rust_proto_library(
+    name = "consumer_rust_proto",
+    deps = [":consumer_proto"],
+)
+
+rust_proto_library(
+    name = "context_rust_proto",
+    deps = [":context_proto"],
+)
+
+rust_proto_library(
+    name = "control_rust_proto",
+    deps = [":control_proto"],
+)
+
+rust_proto_library(
+    name = "distribution_rust_proto",
+    deps = [":distribution_proto"],
+)
+
+rust_proto_library(
+    name = "documentation_rust_proto",
+    deps = [":documentation_proto"],
+)
+
+rust_proto_library(
+    name = "endpoint_rust_proto",
+    deps = [":endpoint_proto"],
+)
+
+rust_proto_library(
+    name = "error_reason_rust_proto",
+    deps = [":error_reason_proto"],
+)
+
+rust_proto_library(
+    name = "field_behavior_rust_proto",
+    deps = [":field_behavior_proto"],
+)
+
+rust_proto_library(
+    name = "field_info_rust_proto",
+    deps = [":field_info_proto"],
+)
+
+rust_proto_library(
+    name = "http_rust_proto",
+    deps = [":http_proto"],
+)
+
+rust_proto_library(
+    name = "httpbody_rust_proto",
+    deps = [":httpbody_proto"],
+)
+
+rust_proto_library(
+    name = "label_rust_proto",
+    deps = [":label_proto"],
+)
+
+rust_proto_library(
+    name = "launch_stage_rust_proto",
+    deps = [":launch_stage_proto"],
+)
+
+rust_proto_library(
+    name = "log_rust_proto",
+    deps = [":log_proto"],
+)
+
+rust_proto_library(
+    name = "logging_rust_proto",
+    deps = [":logging_proto"],
+)
+
+rust_proto_library(
+    name = "metric_rust_proto",
+    deps = [":metric_proto"],
+)
+
+rust_proto_library(
+    name = "monitored_resource_rust_proto",
+    deps = [":monitored_resource_proto"],
+)
+
+rust_proto_library(
+    name = "monitoring_rust_proto",
+    deps = [":monitoring_proto"],
+)
+
+rust_proto_library(
+    name = "policy_rust_proto",
+    deps = [":policy_proto"],
+)
+
+rust_proto_library(
+    name = "quota_rust_proto",
+    deps = [":quota_proto"],
+)
+
+rust_proto_library(
+    name = "resource_rust_proto",
+    deps = [":resource_proto"],
+)
+
+rust_proto_library(
+    name = "routing_rust_proto",
+    deps = [":routing_proto"],
+)
+
+rust_proto_library(
+    name = "service_rust_proto",
+    deps = [":service_proto"],
+)
+
+rust_proto_library(
+    name = "source_info_rust_proto",
+    deps = [":source_info_proto"],
+)
+
+rust_proto_library(
+    name = "system_parameter_rust_proto",
+    deps = [":system_parameter_proto"],
+)
+
+rust_proto_library(
+    name = "usage_rust_proto",
+    deps = [":usage_proto"],
+)
+
+rust_proto_library(
+    name = "visibility_rust_proto",
+    deps = [":visibility_proto"],
+)
+
+rust_proto_library(
+    name = "api_rust_proto",
+    deps = [
+        ":annotations_proto",
+        ":auth_proto",
+        ":backend_proto",
+        ":billing_proto",
+        ":client_proto",
+        ":config_change_proto",
+        ":consumer_proto",
+        ":context_proto",
+        ":control_proto",
+        ":distribution_proto",
+        ":documentation_proto",
+        ":endpoint_proto",
+        ":error_reason_proto",
+        ":field_behavior_proto",
+        ":field_info_proto",
+        ":http_proto",
+        ":httpbody_proto",
+        ":label_proto",
+        ":launch_stage_proto",
+        ":log_proto",
+        ":logging_proto",
+        ":metric_proto",
+        ":monitored_resource_proto",
+        ":monitoring_proto",
+        ":policy_proto",
+        ":quota_proto",
+        ":resource_proto",
+        ":routing_proto",
+        ":service_proto",
+        ":source_info_proto",
+        ":system_parameter_proto",
+        ":usage_proto",
+        ":visibility_proto",
+    ],
+)
+
+##############################################################################
 #  C++
 ##############################################################################
 load("@com_google_googleapis_imports//:imports.bzl", "cc_proto_library")

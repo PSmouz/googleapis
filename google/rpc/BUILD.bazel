@@ -11,6 +11,7 @@ load(
     "php_proto_library",
     "py_gapic_assembly_pkg",
     "py_proto_library",
+    "rust_proto_library",
     "upb_c_proto_library",
 )
 load("@rules_proto//proto:defs.bzl", "proto_library")
@@ -95,6 +96,40 @@ go_proto_library(
     name = "http_go_proto",
     importpath = "google.golang.org/genproto/googleapis/rpc/http",
     protos = [":http_proto"],
+)
+
+##############################################################################
+# Rust
+##############################################################################
+
+rust_proto_library(
+    name = "code_rust_proto",
+    deps = [":code_proto"],
+)
+
+rust_proto_library(
+    name = "error_details_rust_proto",
+    deps = [":error_details_proto"],
+)
+
+rust_proto_library(
+    name = "http_rust_proto",
+    deps = [":http_proto"],
+)
+
+rust_proto_library(
+    name = "status_rust_proto",
+    deps = [":status_proto"],
+)
+
+rust_proto_library(
+    name = "rpc_rust_proto",
+    deps = [
+        ":code_proto",
+        ":error_details_proto",
+        ":http_proto",
+        ":status_proto",
+    ],
 )
 
 cc_proto_library(

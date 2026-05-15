@@ -268,6 +268,119 @@ go_proto_library(
 )
 
 ##############################################################################
+# Rust
+##############################################################################
+load("@com_google_googleapis_imports//:imports.bzl", "rust_proto_library")
+
+rust_proto_library(
+    name = "calendar_period_rust_proto",
+    deps = [":calendar_period_proto"],
+)
+
+rust_proto_library(
+    name = "color_rust_proto",
+    deps = [":color_proto"],
+)
+
+rust_proto_library(
+    name = "date_rust_proto",
+    deps = [":date_proto"],
+)
+
+rust_proto_library(
+    name = "datetime_rust_proto",
+    deps = [":datetime_proto"],
+)
+
+rust_proto_library(
+    name = "dayofweek_rust_proto",
+    deps = [":dayofweek_proto"],
+)
+
+rust_proto_library(
+    name = "decimal_rust_proto",
+    deps = [":decimal_proto"],
+)
+
+rust_proto_library(
+    name = "expr_rust_proto",
+    deps = [":expr_proto"],
+)
+
+rust_proto_library(
+    name = "fraction_rust_proto",
+    deps = [":fraction_proto"],
+)
+
+rust_proto_library(
+    name = "interval_rust_proto",
+    deps = [":interval_proto"],
+)
+
+rust_proto_library(
+    name = "latlng_rust_proto",
+    deps = [":latlng_proto"],
+)
+
+rust_proto_library(
+    name = "localized_text_rust_proto",
+    deps = [":localized_text_proto"],
+)
+
+rust_proto_library(
+    name = "money_rust_proto",
+    deps = [":money_proto"],
+)
+
+rust_proto_library(
+    name = "month_rust_proto",
+    deps = [":month_proto"],
+)
+
+rust_proto_library(
+    name = "phone_number_rust_proto",
+    deps = [":phone_number_proto"],
+)
+
+rust_proto_library(
+    name = "postal_address_rust_proto",
+    deps = [":postal_address_proto"],
+)
+
+rust_proto_library(
+    name = "quaternion_rust_proto",
+    deps = [":quaternion_proto"],
+)
+
+rust_proto_library(
+    name = "timeofday_rust_proto",
+    deps = [":timeofday_proto"],
+)
+
+rust_proto_library(
+    name = "type_rust_proto",
+    deps = [
+        ":calendar_period_proto",
+        ":color_proto",
+        ":date_proto",
+        ":datetime_proto",
+        ":dayofweek_proto",
+        ":decimal_proto",
+        ":expr_proto",
+        ":fraction_proto",
+        ":interval_proto",
+        ":latlng_proto",
+        ":localized_text_proto",
+        ":money_proto",
+        ":month_proto",
+        ":phone_number_proto",
+        ":postal_address_proto",
+        ":quaternion_proto",
+        ":timeofday_proto",
+    ],
+)
+
+##############################################################################
 # C++
 ##############################################################################
 load(
