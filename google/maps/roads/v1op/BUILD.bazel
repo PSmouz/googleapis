@@ -305,3 +305,13 @@ cc_gapic_library(
         ":roads_cc_proto",
     ],
 )
+
+##############################################################################
+# Rust
+##############################################################################
+load("@com_google_googleapis_imports//:imports.bzl", "rust_proto_library")
+
+rust_proto_library(
+    name = "roads_rust_proto",
+    deps = [":roads_proto"],
+)

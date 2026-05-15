@@ -204,6 +204,32 @@ java_proto_library(
 ##############################################################################
 # Go
 ##############################################################################
+# Rust
+##############################################################################
+load("@com_google_googleapis_imports//:imports.bzl", "rust_proto_library")
+
+rust_proto_library(
+    name = "grafeas_rust_proto",
+    deps = [":grafeas_proto"],
+)
+
+rust_proto_library(
+    name = "compliance_rust_proto",
+    deps = [":compliance_proto"],
+)
+
+rust_proto_library(
+    name = "common_rust_proto",
+    deps = [":common_proto"],
+)
+
+rust_proto_library(
+    name = "severity_rust_proto",
+    deps = [":severity_proto"],
+)
+
+
+##############################################################################
 # buildifier: disable=same-origin-load
 load(
     "@com_google_googleapis_imports//:imports.bzl",

@@ -159,6 +159,17 @@ go_gapic_assembly_pkg(
 )
 
 ##############################################################################
+# Rust
+##############################################################################
+load("@com_google_googleapis_imports//:imports.bzl", "rust_proto_library")
+
+rust_proto_library(
+    name = "workflows_rust_proto",
+    deps = [":workflows_proto"],
+)
+
+
+##############################################################################
 # Python
 ##############################################################################
 load(
@@ -384,4 +395,3 @@ cc_grpc_library(
     grpc_only = True,
     deps = [":workflows_cc_proto"],
 )
-

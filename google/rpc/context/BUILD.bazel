@@ -93,6 +93,22 @@ go_proto_library(
 )
 
 ##############################################################################
+# Rust
+##############################################################################
+load("@com_google_googleapis_imports//:imports.bzl", "rust_proto_library")
+
+rust_proto_library(
+    name = "attribute_context_rust_proto",
+    deps = [":attribute_context_proto"],
+)
+
+rust_proto_library(
+    name = "audit_context_rust_proto",
+    deps = [":audit_context_proto"],
+)
+
+
+##############################################################################
 # Python
 ##############################################################################
 load(

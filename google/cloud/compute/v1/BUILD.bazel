@@ -468,3 +468,13 @@ go_gapic_assembly_pkg(
         ":compute_go_proto",
     ],
 )
+
+##############################################################################
+# Rust
+##############################################################################
+load("@com_google_googleapis_imports//:imports.bzl", "rust_proto_library")
+
+rust_proto_library(
+    name = "compute_rust_proto",
+    deps = [":compute_proto"],
+)

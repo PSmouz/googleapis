@@ -323,3 +323,13 @@ cc_grpc_library(
     grpc_only = True,
     deps = [":bigtable_cc_proto"],
 )
+
+##############################################################################
+# Rust
+##############################################################################
+load("@com_google_googleapis_imports//:imports.bzl", "rust_proto_library")
+
+rust_proto_library(
+    name = "bigtable_rust_proto",
+    deps = [":bigtable_proto"],
+)

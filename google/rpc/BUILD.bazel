@@ -122,15 +122,6 @@ rust_proto_library(
     deps = [":status_proto"],
 )
 
-rust_proto_library(
-    name = "rpc_rust_proto",
-    deps = [
-        ":code_proto",
-        ":error_details_proto",
-        ":http_proto",
-        ":status_proto",
-    ],
-)
 
 cc_proto_library(
     name = "code_cc_proto",

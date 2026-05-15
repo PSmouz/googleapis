@@ -56,3 +56,13 @@ go_grpc_library(
         "//google/devtools/containeranalysis/v1beta1/common:common_go_proto",
     ],
 )
+
+##############################################################################
+# Rust
+##############################################################################
+load("@com_google_googleapis_imports//:imports.bzl", "rust_proto_library")
+
+rust_proto_library(
+    name = "attestation_rust_proto",
+    deps = [":attestation_proto"],
+)

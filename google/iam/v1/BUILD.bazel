@@ -306,3 +306,28 @@ csharp_gapic_assembly_pkg(
         ":iam_csharp_proto",
     ],
 )
+
+##############################################################################
+# Rust
+##############################################################################
+load("@com_google_googleapis_imports//:imports.bzl", "rust_proto_library")
+
+rust_proto_library(
+    name = "iam_policy_rust_proto",
+    deps = [":iam_policy_proto"],
+)
+
+rust_proto_library(
+    name = "policy_rust_proto",
+    deps = [":policy_proto"],
+)
+
+rust_proto_library(
+    name = "options_rust_proto",
+    deps = [":options_proto"],
+)
+
+rust_proto_library(
+    name = "resource_policy_member_rust_proto",
+    deps = [":resource_policy_member_proto"],
+)

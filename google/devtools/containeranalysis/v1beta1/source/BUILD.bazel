@@ -52,3 +52,13 @@ go_grpc_library(
     protos = [":source_proto"],
     deps = [],
 )
+
+##############################################################################
+# Rust
+##############################################################################
+load("@com_google_googleapis_imports//:imports.bzl", "rust_proto_library")
+
+rust_proto_library(
+    name = "source_rust_proto",
+    deps = [":source_proto"],
+)

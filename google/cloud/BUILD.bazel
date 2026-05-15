@@ -60,6 +60,22 @@ go_grpc_library(
 )
 
 ##############################################################################
+# Rust
+##############################################################################
+load("@com_google_googleapis_imports//:imports.bzl", "rust_proto_library")
+
+rust_proto_library(
+    name = "common_resources_rust_proto",
+    deps = [":common_resources_proto"],
+)
+
+rust_proto_library(
+    name = "extended_operations_rust_proto",
+    deps = [":extended_operations_proto"],
+)
+
+
+##############################################################################
 # Python
 ##############################################################################
 load("@com_google_googleapis_imports//:imports.bzl", "py_gapic_assembly_pkg", "py_proto_library")

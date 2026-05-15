@@ -199,3 +199,13 @@ nodejs_gapic_assembly_pkg(
         "//google/spanner/v1:spanner_proto",
     ],
 )
+
+##############################################################################
+# Rust
+##############################################################################
+load("@com_google_googleapis_imports//:imports.bzl", "rust_proto_library")
+
+rust_proto_library(
+    name = "executor_rust_proto",
+    deps = [":executor_proto"],
+)

@@ -31,11 +31,6 @@ alias(
 )
 
 alias(
-    name = "type_rust_proto",
-    actual = "@googleapis//google/type:type_rust_proto",
-)
-
-alias(
     name = "annotations_rust_proto",
     actual = "@googleapis//google/api:annotations_rust_proto",
 )

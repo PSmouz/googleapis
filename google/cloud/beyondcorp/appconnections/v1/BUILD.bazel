@@ -338,3 +338,13 @@ cc_grpc_library(
     grpc_only = True,
     deps = [":appconnections_cc_proto"],
 )
+
+##############################################################################
+# Rust
+##############################################################################
+load("@com_google_googleapis_imports//:imports.bzl", "rust_proto_library")
+
+rust_proto_library(
+    name = "appconnections_rust_proto",
+    deps = [":appconnections_proto"],
+)

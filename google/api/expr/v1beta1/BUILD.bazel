@@ -58,6 +58,37 @@ proto_library(
 )
 
 ##############################################################################
+# Rust
+##############################################################################
+load("@com_google_googleapis_imports//:imports.bzl", "rust_proto_library")
+
+rust_proto_library(
+    name = "decl_rust_proto",
+    deps = [":decl_proto"],
+)
+
+rust_proto_library(
+    name = "eval_rust_proto",
+    deps = [":eval_proto"],
+)
+
+rust_proto_library(
+    name = "expr_rust_proto",
+    deps = [":expr_proto"],
+)
+
+rust_proto_library(
+    name = "source_rust_proto",
+    deps = [":source_proto"],
+)
+
+rust_proto_library(
+    name = "value_rust_proto",
+    deps = [":value_proto"],
+)
+
+
+##############################################################################
 # C++
 ##############################################################################
 load(

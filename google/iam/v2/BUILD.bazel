@@ -172,6 +172,22 @@ go_gapic_assembly_pkg(
 )
 
 ##############################################################################
+# Rust
+##############################################################################
+load("@com_google_googleapis_imports//:imports.bzl", "rust_proto_library")
+
+rust_proto_library(
+    name = "iam_rust_proto",
+    deps = [":iam_proto"],
+)
+
+rust_proto_library(
+    name = "policy_rust_proto",
+    deps = [":policy_proto"],
+)
+
+
+##############################################################################
 # Python
 ##############################################################################
 load(

@@ -357,28 +357,6 @@ rust_proto_library(
     deps = [":timeofday_proto"],
 )
 
-rust_proto_library(
-    name = "type_rust_proto",
-    deps = [
-        ":calendar_period_proto",
-        ":color_proto",
-        ":date_proto",
-        ":datetime_proto",
-        ":dayofweek_proto",
-        ":decimal_proto",
-        ":expr_proto",
-        ":fraction_proto",
-        ":interval_proto",
-        ":latlng_proto",
-        ":localized_text_proto",
-        ":money_proto",
-        ":month_proto",
-        ":phone_number_proto",
-        ":postal_address_proto",
-        ":quaternion_proto",
-        ":timeofday_proto",
-    ],
-)
 
 ##############################################################################
 # C++

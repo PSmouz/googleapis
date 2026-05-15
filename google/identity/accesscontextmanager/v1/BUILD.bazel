@@ -208,6 +208,32 @@ go_gapic_assembly_pkg(
 )
 
 ##############################################################################
+# Rust
+##############################################################################
+load("@com_google_googleapis_imports//:imports.bzl", "rust_proto_library")
+
+rust_proto_library(
+    name = "accesscontextmanager_rust_proto",
+    deps = [":accesscontextmanager_proto"],
+)
+
+rust_proto_library(
+    name = "access_level_rust_proto",
+    deps = [":access_level_proto"],
+)
+
+rust_proto_library(
+    name = "access_policy_rust_proto",
+    deps = [":access_policy_proto"],
+)
+
+rust_proto_library(
+    name = "service_perimeter_rust_proto",
+    deps = [":service_perimeter_proto"],
+)
+
+
+##############################################################################
 # Python
 ##############################################################################
 load(

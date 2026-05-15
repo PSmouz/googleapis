@@ -111,6 +111,42 @@ go_grpc_library(
 )
 
 ##############################################################################
+# Rust
+##############################################################################
+load("@com_google_googleapis_imports//:imports.bzl", "rust_proto_library")
+
+rust_proto_library(
+    name = "expr_rust_proto",
+    deps = [":expr_proto"],
+)
+
+rust_proto_library(
+    name = "checked_rust_proto",
+    deps = [":checked_proto"],
+)
+
+rust_proto_library(
+    name = "eval_rust_proto",
+    deps = [":eval_proto"],
+)
+
+rust_proto_library(
+    name = "explain_rust_proto",
+    deps = [":explain_proto"],
+)
+
+rust_proto_library(
+    name = "syntax_rust_proto",
+    deps = [":syntax_proto"],
+)
+
+rust_proto_library(
+    name = "value_rust_proto",
+    deps = [":value_proto"],
+)
+
+
+##############################################################################
 # Python
 ##############################################################################
 load(

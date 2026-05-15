@@ -328,6 +328,17 @@ csharp_gapic_assembly_pkg(
 )
 
 ##############################################################################
+# Rust
+##############################################################################
+load("@com_google_googleapis_imports//:imports.bzl", "rust_proto_library")
+
+rust_proto_library(
+    name = "recommendationengine_rust_proto",
+    deps = [":recommendationengine_proto"],
+)
+
+
+##############################################################################
 # C++
 ##############################################################################
 # Put your C++ rules here
