@@ -26,6 +26,21 @@ alias(
 )
 
 alias(
+    name = "money_rust_proto",
+    actual = "@googleapis//google/type:money_rust_proto",
+)
+
+alias(
+    name = "type_rust_proto",
+    actual = "@googleapis//google/type:type_rust_proto",
+)
+
+alias(
+    name = "annotations_rust_proto",
+    actual = "@googleapis//google/api:annotations_rust_proto",
+)
+
+alias(
     name = "spanner_cc_grpc",
     actual = "@googleapis//google/spanner/v1:spanner_cc_grpc",
 )
